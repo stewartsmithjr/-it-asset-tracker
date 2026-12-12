@@ -1,0 +1,6 @@
+@ItAssetTracker.Api_HostAddress = http://localhost:5187
+
+GET {{ItAssetTracker.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

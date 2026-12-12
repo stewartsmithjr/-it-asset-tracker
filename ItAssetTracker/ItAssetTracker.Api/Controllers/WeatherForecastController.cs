@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ItAssetTracker.Controllers
+namespace ItAssetTracker.Api.Controllers
 {
     [ApiController]
     [Route("[controller]")]

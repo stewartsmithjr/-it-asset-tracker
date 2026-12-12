@@ -1,4 +1,4 @@
-namespace ItAssetTracker
+namespace ItAssetTracker.Api
 {
     public class WeatherForecast
     {

@@ -1,6 +1,0 @@
-@ItAssetTracker_HostAddress = http://localhost:5280
-
-GET {{ItAssetTracker_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
