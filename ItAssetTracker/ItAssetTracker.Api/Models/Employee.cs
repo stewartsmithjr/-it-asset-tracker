@@ -2,19 +2,27 @@
 {
     public class Employee
     {
-        private string name;
-        private string email;
+        public int employeeId { get; set; }
+        public string name { get; set; }
+        public string email { get; set; }
 
-        private string department;
+        public string department { get; set; }
 
-        private string role;
+        public Role role { get; set; }
 
-        public Employee(string name, string email, string department, string role)
+        public Employee(string name, string email, string department, Role role)
         {
+            this.employeeId = employeeId;
             this.name = name;
             this.email = email;
             this.department = department;
             this.role = role;
         }
+        public Employee()
+        {
+            // Parameterless constructor for EF Core
+        }
+
+
     }
 }

@@ -2,22 +2,24 @@
 {
     public class Asset
     {
-        private string assetTag;
+        public int assetId { get; set; }
+        public string assetTag { get; set; }
+        //form ASSET-001
 
-        private string assetType;
+        public string assetType { get; set; }
 
-        private string make;
+        public string make { get; set; }
 
-        private string model;
+        public string model { get; set; }
 
-        private string purchaseDate;
+        public DateTime purchaseDate { get; set; }
 
-        private AssetCondition condition;
+        public AssetCondition condition { get; set; }
 
-        private string assignedTo;
+        public Employee? assignedTo { get; set; }
        
 
-        public Asset(string assetTag, string assetType, string make, string model, string purchaseDate, AssetCondition condition, string assignedTo)
+        public Asset(string assetTag, string assetType, string make, string model, DateTime purchaseDate, AssetCondition condition, Employee assignedTo)
         {
             this.assetTag = assetTag;
             this.assetType = assetType;
@@ -27,6 +29,11 @@
             this.condition = condition;
             this.assignedTo = assignedTo;
         }
+        public Asset()
+        {
+            // Parameterless constructor for EF Core
+        }
+
 
 
     }
