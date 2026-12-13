@@ -1,0 +1,17 @@
+﻿namespace ItAssetTracker.Api.Models
+{
+    public class TicketDTO
+    {
+        public int ticketId { get; set; }
+        public string ticketNumber { get; set; }
+        //form T-001
+        public string ticketTitle { get; set; }
+        public string ticketDescription { get; set; }
+        public TicketStatus? ticketStatus { get; set; }
+
+        public DateTime createdDate { get; set; }
+        public int linkedAssetId { get; set; }
+        public int submittedById { get; set; }
+        public int? assignedToId { get; set; }
+    }
+}

@@ -14,6 +14,7 @@
         public Employee submittedBy { get; set; }
         public Employee? assignedTo { get; set; }
 
+      
 
         public Ticket(string ticketNumber, string ticketTitle, string ticketDescription, TicketStatus ticketStatus, DateTime createdDate, Asset linkedAsset, Employee submittedBy, Employee assignedTo)
         {

@@ -16,12 +16,12 @@ builder.Services.AddDbContext<ItAssetTrackerContext>(options =>
         var testEmployee = context.Set<Employee>().Any();
        
 
-        if (testEmployee == false )
+        if (testEmployee == true )
         {
 
             return;
         }
-
+        System.Console.WriteLine("Seeding database...");
         // Employees
         var maria = new Employee { name = "Maria Lopez", email = "maria.lopez@example.com", department = "Finance", role = Role.employee };
         var daniel = new Employee { name = "Daniel Kim", email = "daniel.kim@example.com", department = "Sales", role = Role.employee };
@@ -82,7 +82,7 @@ builder.Services.AddDbContext<ItAssetTrackerContext>(options =>
 
 
 
-        if (testEmployee == false)
+        if (testEmployee == true)
         {
 
             return;

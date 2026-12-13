@@ -1,6 +1,120 @@
-@ItAssetTracker.Api_HostAddress = http://localhost:5187
+@ItAssetTracker.Api_HostAddress = https://localhost:7156
 
 GET {{ItAssetTracker.Api_HostAddress}}/weatherforecast/
 Accept: application/json
+
+###
+
+GET {{ItAssetTracker.Api_HostAddress}}/api/assets
+
+###
+
+GET {{ItAssetTracker.Api_HostAddress}}/api/assets
+
+###
+
+GET {{ItAssetTracker.Api_HostAddress}}/api/assets
+
+###
+
+POST {{ItAssetTracker.Api_HostAddress}}/api/assets
+Content-Type: application/json
+
+{
+  "assetTag": "LT-1442",
+  "assetType": "Laptop",
+  "make": "Lenovo",
+  "model": "Pixel 6",
+  "purchaseDate": "2024-01-08T00:00:00",
+  "condition": 2,
+  "assignedToId": null
+
+}
+
+###
+
+GET {{ItAssetTracker.Api_HostAddress}}/api/assets/2/tickets
+
+###
+
+@assetTag=string
+GET {{ItAssetTracker.Api_HostAddress}}/api/assets/tag/LT-1442
+
+###
+
+PUT {{ItAssetTracker.Api_HostAddress}}/api/assets/3
+Content-Type: application/json
+
+{ "assetId": 3,
+  "assetTag": "MN-1442",
+  "assetType": "Monitor",
+  "make": "Alienware",
+  "model": "Psomething",
+  "purchaseDate": "2026-01-08T00:00:00",
+  "condition": 0,
+  "assignedToId": 3
+}
+
+###
+
+@assetId=3
+PATCH {{ItAssetTracker.Api_HostAddress}}/api/assets/3
+Content-Type: application/json
+
+{
+  "assignedToId": 3
+}
+
+###
+
+GET {{ItAssetTracker.Api_HostAddress}}/api/employees
+
+###
+
+PATCH {{ItAssetTracker.Api_HostAddress}}/api/Employees/1
+Content-Type: application/json
+
+{
+  "email": "newemail@example.com"
+}
+
+###
+
+@employeeid=2
+GET {{ItAssetTracker.Api_HostAddress}}/api/employees/{{employeeid}}
+
+###
+@employeeid = 2
+PUT {{ItAssetTracker.Api_HostAddress}}/api/employees/{{employeeid}}
+Content-Type: application/json
+
+{
+  "employeeId": 2,
+  "name": "Daniel Kim",
+  "email": "daniel.kim@example.com",
+  "department": "SalesLead",
+  "role": 2
+}
+
+###
+
+GET {{ItAssetTracker.Api_HostAddress}}/api/tickets
+
+###
+
+POST {{ItAssetTracker.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+   
+    "ticketNumber": "T-1022",
+    "ticketTitle": "Random Ticket",
+    "ticketDescription": "Random description.",
+    "ticketStatus": 0,
+    "createdDate": "2026-12-13T00:00:00",
+    "linkedAssetId": 2,
+    "submittedById": 1,
+    "assignedToId": 8
+}
 
 ###

@@ -18,6 +18,7 @@
 
         public Employee? assignedTo { get; set; }
        
+        
 
         public Asset(string assetTag, string assetType, string make, string model, DateTime purchaseDate, AssetCondition condition, Employee assignedTo)
         {
