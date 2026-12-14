@@ -16,6 +16,6 @@
 
         public AssetCondition? condition { get; set; }
 
-        public int? assignedToId { get; set; }
+        public int? assignedToEmployeeId { get; set; }
     }
 }

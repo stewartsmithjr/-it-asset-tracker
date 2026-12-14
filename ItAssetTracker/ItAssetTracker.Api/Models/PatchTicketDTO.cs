@@ -12,6 +12,6 @@
         public DateTime? createdDate { get; set; }
         public int? linkedAssetId { get; set; }
         public int? submittedById { get; set; }
-        public int? assignedToId { get; set; }
+        public int? assignedToTechId { get; set; }
     }
 }

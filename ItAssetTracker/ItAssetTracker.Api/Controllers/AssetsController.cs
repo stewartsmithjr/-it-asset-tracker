@@ -89,7 +89,7 @@ public class AssetsController : ControllerBase
         asset.model = assetDTO.model;
         asset.purchaseDate = assetDTO.purchaseDate;
         asset.condition = assetDTO.condition;
-        asset.assignedTo = assetDTO.assignedToId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToId) : null;
+        asset.assignedTo = assetDTO.assignedToEmployeeId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToEmployeeId.Value) : null;
 
        
         try
@@ -128,7 +128,7 @@ public class AssetsController : ControllerBase
         asset.model = assetDTO.model??asset.model;
         asset.purchaseDate = assetDTO.purchaseDate ?? asset.purchaseDate;
         asset.condition = assetDTO.condition ?? AssetCondition.noIssue;
-        asset.assignedTo = assetDTO.assignedToId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToId) : asset.assignedTo;
+        asset.assignedTo = assetDTO.assignedToEmployeeId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToEmployeeId.Value) : asset.assignedTo;
 
         return Ok(AssetToDTO(asset));
 
@@ -150,7 +150,7 @@ public class AssetsController : ControllerBase
             model = assetDTO.model,
             purchaseDate = assetDTO.purchaseDate,
             condition = assetDTO.condition,
-            assignedTo = assetDTO.assignedToId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToId) : null
+            assignedTo = assetDTO.assignedToEmployeeId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToEmployeeId) : null
         };
             
         _context.Assets.Add(asset);
@@ -190,7 +190,7 @@ public class AssetsController : ControllerBase
             model = asset.model,
             purchaseDate = asset.purchaseDate,
             condition = asset.condition,
-            assignedToId = asset.assignedTo?.employeeId
+            assignedToEmployeeId = asset.assignedTo?.employeeId
         };
 
 }

@@ -110,7 +110,7 @@ public class TicketsController : ControllerBase
             ticketStatus = ticketDTO.ticketStatus ?? ticket.ticketStatus,
             linkedAsset = linkedAsset ?? ticket.linkedAsset,
             submittedBy = submittedBy?? ticket.submittedBy,
-            assignedTo = ticketDTO.assignedToId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToId.Value) : ticket.assignedTo
+            assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : ticket.assignedTo
         };
 
         await _context.SaveChangesAsync();
@@ -128,9 +128,9 @@ public class TicketsController : ControllerBase
 
         var linkedAsset = await _context.Assets.FindAsync(ticketDTO.linkedAssetId);
         var submitteBy = await _context.Employees.FindAsync(ticketDTO.submittedById);
-        var assignedTo = ticketDTO.assignedToId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToId.Value) : null;
+        var assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : null;
 
-        if(linkedAsset == null || submitteBy == null || (ticketDTO.assignedToId.HasValue && assignedTo == null))
+        if(linkedAsset == null || submitteBy == null || (ticketDTO.assignedToTechId.HasValue && assignedTo == null))
         {
             return BadRequest("Invalid linked asset or employee IDs.");
         }
@@ -156,9 +156,9 @@ public class TicketsController : ControllerBase
     {
         var linkedAsset = await _context.Assets.FindAsync(ticketDTO.linkedAssetId);
         var submittedBy = await _context.Employees.FindAsync(ticketDTO.submittedById);
-        var assignedTo = ticketDTO.assignedToId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToId.Value) : null;
+        var assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : null;
 
-        if (linkedAsset == null || submittedBy == null || (ticketDTO.assignedToId.HasValue && assignedTo == null))
+        if (linkedAsset == null || submittedBy == null || (ticketDTO.assignedToTechId.HasValue && assignedTo == null))
         {
             return BadRequest("Invalid linked asset or employee IDs.");
         }
@@ -215,7 +215,7 @@ public class TicketsController : ControllerBase
             createdDate = ticket.createdDate,
             linkedAssetId = ticket.linkedAsset.assetId,
             submittedById = ticket.submittedBy.employeeId,
-            assignedToId = ticket.assignedTo?.employeeId
+            assignedToTechId = ticket.assignedTo?.employeeId
         };
 
     
