@@ -33,6 +33,20 @@ public class EmployeesController : ControllerBase
         return EmployeeToDTO(employee);
     }
 
+    [HttpGet("role/{role}")]
+    public async Task<ActionResult<EmployeeDTO>> GetEmployeesByRole(Role role)
+    {
+        var employees = await _context.Employees.Where(e=> e.role == role).ToListAsync();
+
+        if (employees == null || employees.Count == 0)
+        {
+            return NotFound();
+        }
+
+
+        return Ok(employees.Select(employee => EmployeeToDTO(employee)).ToList());
+    }
+
     // PUT: api/Employee/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{employeeid}")]

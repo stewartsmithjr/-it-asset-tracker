@@ -1,6 +1,7 @@
+using ItAssetTracker.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ItAssetTracker.Api.Models;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -23,6 +24,17 @@ public class TicketsController : ControllerBase
             return NotFound();
         }
         return await query.Select(ticket => TicketToDTO(ticket)).ToListAsync();
+    }
+    //apt/Ticket/{{ticketStatus}
+    [HttpGet("status/{ticketStatus}")]
+    public async Task<ActionResult<IEnumerable<TicketDTO>>> GetTicketByStatus(TicketStatus ticketStatus)
+    {
+       
+
+        IQueryable<Ticket> tickets = _context.Tickets.Where(t => t.ticketStatus == ticketStatus).Include(t => t.linkedAsset).Include(t => t.submittedBy).Include(t => t.assignedTo);
+       
+
+        return await tickets.Select(ticket => TicketToDTO(ticket)).ToListAsync();
     }
 
     // GET: api/Ticket/5

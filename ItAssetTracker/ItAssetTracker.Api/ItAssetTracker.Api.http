@@ -84,6 +84,9 @@ Content-Type: application/json
 GET {{ItAssetTracker.Api_HostAddress}}/api/employees/{{employeeid}}
 
 ###
+@role = technician
+GET {{ItAssetTracker.Api_HostAddress}}/api/employees/role/{{role}}
+###
 @employeeid = 2
 PUT {{ItAssetTracker.Api_HostAddress}}/api/employees/{{employeeid}}
 Content-Type: application/json
@@ -118,3 +121,6 @@ Content-Type: application/json
 }
 
 ###
+@ticketStatus= open
+GET {{ItAssetTracker.Api_HostAddress}}/api/tickets/status/{{ticketStatus}}
+
