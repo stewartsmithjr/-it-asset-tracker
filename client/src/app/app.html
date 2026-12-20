@@ -1,23 +1,4 @@
-@if(ticketService.tickets.hasValue()){
 
-    @for (ticket of ticketService.tickets.value(); track ticket.ticketId) {
-<p>{{ticket.ticketNumber}}-{{ticket.ticketTitle}}</p>
-  }
-}
-@else if(ticketService.tickets.error()){
-<p>Error loading tickets: {{ticketService.tickets.error()}}</p>
-}
-@else if(ticketService.tickets.isLoading()){
-<p> Loading Tickets...</p>
-}
-
-
-  <select (change) ="ticketStatusHandler($event)">
-    <option value="all" selected>All</option>
-    <option value="open" >Open</option>
-    <option value="inProgress">In Progress</option>
-    <option value="resolved">Resolved</option>
-  </select>
   <table>
     <tr>
       <th>Ticket Number</th>
@@ -36,9 +17,13 @@
       <td>{{ticket.ticketNumber}}</td>
       <td>{{ticket.linkedAssetTag}}</td>
       <td>{{ticket.ticketTitle}}</td>
-      <td>{{ticket.ticketStatus}}</td>
+      <td>
+        <span class="badge" [class]="'status-'+ticket.ticketStatus">
+          {{ticketStatusLookup[ticket.ticketStatus]}}
+        </span>
+      </td>
       <td>Unassigned</td>
-      <td>{{ticket.createdDate | date: 'medium'}}</td>
+      <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
     </tr>
 
     }
@@ -48,9 +33,13 @@
       <td>{{ticket.ticketNumber}}</td>
       <td>{{ticket.linkedAssetTag}}</td>
       <td>{{ticket.ticketTitle}}</td>
-      <td>{{ticket.ticketStatus}}</td>
+      <td>
+        <span class="badge" [class]="'status-'+ticket.ticketStatus">
+           {{ticketStatusLookup[ticket.ticketStatus]}}
+        </span>
+      </td>
       <td>{{ticket.assignedToTechName}}</td>
-      <td>{{ticket.createdDate | date: 'medium'}}</td>
+      <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
     </tr>
     }
 

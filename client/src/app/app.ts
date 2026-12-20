@@ -4,6 +4,7 @@ import { TicketService } from './services/ticket-service';
 import { EmployeeService } from './services/employee-service';
 import { TicketStatus } from './Models/ticket';
 import { DatePipe } from '@angular/common';
+import { readonly } from '@angular/forms/signals';
 @Component({
   imports: [RouterOutlet, DatePipe],
   selector: 'app-root',
@@ -14,6 +15,17 @@ export class App {
   protected readonly title = signal('client');
   ticketService = inject(TicketService);
 
+  readonly ticketStatusLookup: Record<TicketStatus, string> = {
+
+    open: 'Open',
+
+    inProgress: 'In Progress',
+
+    resolved: 'Resolved '
+
+
+
+  };
 
 
   ticketStatusHandler(event: Event): void {
@@ -41,5 +53,9 @@ export class App {
     }
 
   }
+ 
+
 
 }
+
+
