@@ -18,6 +18,48 @@
     <option value="inProgress">In Progress</option>
     <option value="resolved">Resolved</option>
   </select>
+  <table>
+    <tr>
+      <th>Ticket Number</th>
+      <th>Asset Tag</th>
+      <th>Title</th>
+      <th>Ticket Status </th>
+      <th>Assigned Tech</th>
+      <th>Created Date</th>
+    </tr>
+    @if(ticketService.tickets.hasValue()){
+
+    @for (ticket of ticketService.tickets.value(); track ticket.ticketId) {
+
+    @if(ticket.assignedToTechName === null){
+    <tr>
+      <td>{{ticket.ticketNumber}}</td>
+      <td>{{ticket.linkedAssetTag}}</td>
+      <td>{{ticket.ticketTitle}}</td>
+      <td>{{ticket.ticketStatus}}</td>
+      <td>Unassigned</td>
+      <td>{{ticket.createdDate | date: 'medium'}}</td>
+    </tr>
+
+    }
+    @else{
+
+    <tr>
+      <td>{{ticket.ticketNumber}}</td>
+      <td>{{ticket.linkedAssetTag}}</td>
+      <td>{{ticket.ticketTitle}}</td>
+      <td>{{ticket.ticketStatus}}</td>
+      <td>{{ticket.assignedToTechName}}</td>
+      <td>{{ticket.createdDate | date: 'medium'}}</td>
+    </tr>
+    }
+
+  
+    }
+    }
+
+  </table>
+
 
 
 

@@ -3,8 +3,9 @@ import { RouterOutlet } from '@angular/router';
 import { TicketService } from './services/ticket-service';
 import { EmployeeService } from './services/employee-service';
 import { TicketStatus } from './Models/ticket';
+import { DatePipe } from '@angular/common';
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, DatePipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

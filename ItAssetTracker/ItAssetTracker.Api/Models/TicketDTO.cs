@@ -11,7 +11,11 @@
 
         public DateTime createdDate { get; set; }
         public int linkedAssetId { get; set; }
+
+        public string linkedAssetTag { get; set; }
         public int submittedById { get; set; }
         public int? assignedToTechId { get; set; }
+
+        public string? assignedToTechName { get; set; }
     }
 }

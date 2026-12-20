@@ -226,8 +226,10 @@ public class TicketsController : ControllerBase
             ticketStatus = ticket.ticketStatus,
             createdDate = ticket.createdDate,
             linkedAssetId = ticket.linkedAsset.assetId,
+            linkedAssetTag = ticket.linkedAsset.assetTag,
             submittedById = ticket.submittedBy.employeeId,
-            assignedToTechId = ticket.assignedTo?.employeeId
+            assignedToTechId = ticket.assignedTo?.employeeId,
+            assignedToTechName = ticket.assignedTo?.name
         };
 
     
