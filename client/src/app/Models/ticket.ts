@@ -8,6 +8,7 @@ export interface Ticket {
   linkedAssetId: number;
   linkedAssetTag: string;
   submittedById: number;
+  submittedByName: string;
   assignedToTechId?: number;
   assignedToTechName?: string;
 

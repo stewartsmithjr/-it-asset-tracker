@@ -14,6 +14,8 @@
 
         public string linkedAssetTag { get; set; }
         public int submittedById { get; set; }
+
+        public string submittedByName { get; set; }
         public int? assignedToTechId { get; set; }
 
         public string? assignedToTechName { get; set; }

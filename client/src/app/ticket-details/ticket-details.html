@@ -1,1 +1,32 @@
-<p>{{id()}}</p>
+@if(ticketDetail.hasValue()){
+
+
+<table>
+
+  <tr>
+    <th>Ticket Number</th>
+    <th>Asset Tag</th>
+    <th>Title</th>
+    <th>Ticket Status </th>
+    <th>Submitted By</th>
+    <th>Assigned Tech</th>
+    <th>Created Date</th>
+  </tr>
+
+
+  <tr>
+    <td>{{ticketDetail.value().ticketNumber}} </td>
+    <td>{{ticketDetail.value().linkedAssetTag}} </td>
+    <td>{{ticketDetail.value().ticketTitle}} </td>
+    <td>
+      <span class="badge" [class]="'status-'+ticketDetail.value().ticketStatus">
+        {{ticketStatusLookup[ticketDetail.value().ticketStatus]}}
+      </span>
+    </td>
+    <td>{{ticketDetail.value().submittedByName}}</td>
+    <td>{{ticketDetail.value().assignedToTechName}}</td>
+    <td>{{ticketDetail.value().createdDate | date: 'mediumDate'}}</td>
+  
+  </tr>
+</table>
+}
