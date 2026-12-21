@@ -1,1 +1,55 @@
-<p>ticket-queue works!</p>
+<h2>Ticket Queue</h2>
+<table>
+  <tr>
+    <th>Ticket Number</th>
+    <th>Asset Tag</th>
+    <th>Title</th>
+    <th>Ticket Status </th>
+    <th>Assigned Tech</th>
+    <th>Created Date</th>
+  </tr>
+  @if(ticketService.tickets.hasValue()){
+
+  @for (ticket of ticketService.tickets.value(); track ticket.ticketId) {
+
+  @if(ticket.assignedToTechName === null){
+  <tr>
+    <td><a [routerLink]="['tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
+    <td>{{ticket.linkedAssetTag}}</td>
+    <td>{{ticket.ticketTitle}}</td>
+    <td>
+      <span class="badge" [class]="'status-'+ticket.ticketStatus">
+        {{ticketStatusLookup[ticket.ticketStatus]}}
+      </span>
+    </td>
+    <td>Unassigned</td>
+    <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
+  </tr>
+
+  }
+  @else{
+
+  <tr>
+    <td><a [routerLink]="['tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
+    <td>{{ticket.linkedAssetTag}}</td>
+    <td>{{ticket.ticketTitle}}</td>
+    <td>
+      <span class="badge" [class]="'status-'+ticket.ticketStatus">
+        {{ticketStatusLookup[ticket.ticketStatus]}}
+      </span>
+    </td>
+    <td>{{ticket.assignedToTechName}}</td>
+    <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
+  </tr>
+  }
+
+
+  }
+  }
+
+</table>
+
+
+
+
+

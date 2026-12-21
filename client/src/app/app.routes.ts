@@ -1,3 +1,14 @@
 import { Routes } from '@angular/router';
+import { TicketQueue } from './ticket-queue/ticket-queue';
+import { TicketDetails } from './ticket-details/ticket-details';
+export const routes: Routes =
+  [{
+    path: '',
+    component: TicketQueue
+    },
 
-export const routes: Routes = [];
+   {
+      path: 'tickets/:id',
+      component: TicketDetails
+
+   }];
