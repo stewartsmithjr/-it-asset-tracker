@@ -11,4 +11,9 @@ export const routes: Routes =
       path: 'tickets/:id',
       component: TicketDetails
 
+   },
+   {
+     path: 'assets/:id',
+     component: AssetDetails
+      
    }];
