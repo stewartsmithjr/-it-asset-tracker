@@ -131,6 +131,28 @@ public class TicketsController : ControllerBase
 
     }
 
+    [HttpPatch("{ticketId}/technician")]
+    public async Task<ActionResult<IEnumerable<TicketDTO>>> UpdateTicketTech(int ticketId, UpdateTicketTechDTO ticketDTO)
+    {
+        var ticket = await _context.Tickets.Include(t => t.assignedTo).FirstOrDefaultAsync(t => t.ticketId == ticketId);
+
+        if(ticket == null)
+        {
+            return NotFound();
+        }
+        if(ticketDTO.assignedToTechId == null)
+        {
+            ticket.assignedTo = null;
+        }
+        else
+        {
+        
+            ticket.assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : ticket.assignedTo;
+        }
+       
+        await _context.SaveChangesAsync();
+        return NoContent();
+    }
     // POST: api/Ticket
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
