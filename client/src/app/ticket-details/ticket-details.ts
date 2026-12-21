@@ -5,8 +5,9 @@ import { TicketStatus } from '../Models/ticket';
 import { Ticket } from '../Models/ticket'
 import { DatePipe } from '@angular/common';
 import { EmployeeService } from '../services/employee-service';
+import { RouterLink, RouterOutlet } from '@angular/router';
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-ticket-details',
   styleUrl: './ticket-details.css',
   templateUrl: './ticket-details.html',
