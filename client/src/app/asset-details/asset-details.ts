@@ -1,9 +1,20 @@
-import { Component } from '@angular/core';
-
+import { Component, inject,input} from '@angular/core';
+import {httpResource} from '@angular/common/http';
+import {Asset} from '../Models/asset';
 @Component({
   imports: [],
   selector: 'app-asset-details',
   styleUrl: './asset-details.css',
   templateUrl: './asset-details.html',
 })
-export class AssetDetails {}
+export class AssetDetails {
+
+tag = input<string>();
+
+assetDetail = httpResource<Asset>(()=> {
+
+  return `/api/assets/${this.tag()}`;
+
+});
+
+}

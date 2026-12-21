@@ -14,7 +14,7 @@ export const routes: Routes =
 
    },
    {
-     path: 'assets/:id',
+     path: 'assets/:tag',
      component: AssetDetails
       
    }];
