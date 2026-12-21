@@ -83,14 +83,14 @@ public class TicketsController : ControllerBase
     }
 
     [HttpPatch("{ticketId}/status")]
-    public async Task<ActionResult<TicketDTO>> ChangeTicketStatus(int ticketId, TicketStatus ticketStatus)
+    public async Task<ActionResult<TicketDTO>> ChangeTicketStatus(int ticketId, UpdateTicketStatusDTO ticketStatus)
     {
         var ticket = await _context.FindAsync<Ticket>(ticketId);
         if(ticket == null)
         {
             return NotFound();
         }
-        ticket.ticketStatus = ticketStatus;
+        ticket.ticketStatus = ticketStatus.ticketStatus;
         await _context.SaveChangesAsync();
         return NoContent();
     }

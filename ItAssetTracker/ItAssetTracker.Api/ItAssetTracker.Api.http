@@ -124,3 +124,13 @@ Content-Type: application/json
 @ticketStatus= open
 GET {{ItAssetTracker.Api_HostAddress}}/api/tickets/status/{{ticketStatus}}
 
+
+@ticketId=0
+PATCH {{ItAssetTracker.Api_HostAddress}}/api/tickets/{{ticketId}}
+Content-Type: application/json
+
+{
+  //PatchTicketDTO
+}
+
+###

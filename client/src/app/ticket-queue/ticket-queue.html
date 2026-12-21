@@ -1,4 +1,11 @@
 <h2>Ticket Queue</h2>
+
+<select (change)="ticketStatusHandler($event)">
+  <option value="all" selected>All</option>
+  <option value="open">Open</option>
+  <option value="inProgress">In Progress</option>
+  <option value="resolved">Resolved</option>
+</select>
 <table>
   <tr>
     <th>Ticket Number</th>

@@ -20,8 +20,15 @@
     <td>{{ticketDetail.value().ticketTitle}} </td>
     <td>
       <span class="badge" [class]="'status-'+ticketDetail.value().ticketStatus">
-        {{ticketStatusLookup[ticketDetail.value().ticketStatus]}}
+        <select (change)="updateStatus($event)">
+        
+          <option value="open">Open</option>
+          <option value="inProgress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
       </span>
+
+
     </td>
     <td>{{ticketDetail.value().submittedByName}}</td>
     <td>{{ticketDetail.value().assignedToTechName}}</td>
