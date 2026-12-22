@@ -45,11 +45,12 @@ public class AssetsController : ControllerBase
     [HttpGet("tag/{assetTag}")]
     public async Task<ActionResult<AssetDTO>> GetAssetByTag(string assetTag)
     {
-        var asset = await _context.Assets.FirstOrDefaultAsync(a => a.assetTag == assetTag);
+        var asset = await _context.Assets.Include(a => a.assignedTo).FirstOrDefaultAsync(a => a.assetTag == assetTag);
         if (asset == null)
         {
             return NotFound();
         }
+
         return AssetToDTO(asset);
     }
 

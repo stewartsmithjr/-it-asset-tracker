@@ -24,6 +24,18 @@ export class AssetDetails {
     resolved: 'Resolved '
 
   }
+  assetDetail = httpResource<Asset>(() => {
+
+    return `/api/assets/tag/${this.tag()}`;
+
+  });
+
+  assetTickets = httpResource<Ticket[]>(() => {
+
+    return `/api/assets/${this.tag()}/tickets`;
+  });
+
+
   readonly conditionLookup: Record<AssetCondition, string> = {
 
     noIssue: 'No Issue',
@@ -34,17 +46,6 @@ export class AssetDetails {
     outOfService: 'Out Of Service '
 
   }
-
-assetDetail = httpResource<Asset>(()=> {
-
-  return `/api/assets/${(this.tag)()}`;
-
-});
-
-  assetTickets = httpResource<Ticket[]>(() => {
-
-    return `/api/assets/${this.tag()}/tickets`;
-  });
 
 
 }
