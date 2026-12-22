@@ -1,1 +1,40 @@
-<p>asset-details works!</p>
+<a routelink = "/"> 《 </a>
+
+
+<h2>Asset Details</h2>
+
+@if(assetDetail.hasValue()){
+
+<table>
+
+    <tr>
+       <th> Asset Id</th>
+       <th> Asset Tag</th>
+       <th> Asset Type</th>
+       <th> Make</th>
+       <th> Model</th>
+       <th> Purchase Date</th>
+       <th> Condition</th>
+       <th> Assigned To Employee</th>
+    </tr>
+
+    <tr>
+        <td>{{assetDetail.value().assetId}}</td>
+        <td>{{assetDetail.value().assetTag}}</td>
+        <td>{{assetDetail.value().assetType}}</td>
+        <td>{{assetDetail.value().make}}</td>
+        <td>{{assetDetail.value().model}}</td>
+        <td>{{assetDetail.value().purchaseDate}}</td>
+        <td>{{assetDetail.value().condition}}</td>
+        <td>{{assetDetail.value().assignedToEmployeeName}}</td>
+
+    </tr>
+
+
+
+</table>
+
+
+
+
+}

@@ -18,5 +18,7 @@
 
         public int? assignedToEmployeeId { get; set; }
 
+        public string? assignedToEmployeeName {get;set;}
+
     }
 }

@@ -190,7 +190,8 @@ public class AssetsController : ControllerBase
             model = asset.model,
             purchaseDate = asset.purchaseDate,
             condition = asset.condition,
-            assignedToEmployeeId = asset.assignedTo?.employeeId
+            assignedToEmployeeId = asset.assignedTo?.employeeId,
+            assignedToEmployeeName = asset.assignedTo?.name
         };
 
 }

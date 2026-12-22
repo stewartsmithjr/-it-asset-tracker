@@ -5,7 +5,9 @@ export interface Asset {
   make: string;
   model: string;
   purchaseDate: string;
-
+  condition: AssetCondition;
+  assignedToEmployeeId: number;
+  assignedToEmployeeName: string;
 }
 export enum AssetCondition {
 
