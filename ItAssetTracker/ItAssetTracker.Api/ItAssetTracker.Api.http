@@ -134,3 +134,7 @@ Content-Type: application/json
 }
 
 ###
+@assetTag = LT-0142
+GET {{ItAssetTracker.Api_HostAddress}}/api/assets/{{assetTag}}/tickets
+
+###

@@ -1,6 +1,7 @@
+using ItAssetTracker.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ItAssetTracker.Api.Models;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -53,18 +54,22 @@ public class AssetsController : ControllerBase
     }
 
     // GET: api/Asset/{assetId}/tickets
-    [HttpGet("{assetId}/tickets")]
-    public async Task<ActionResult<AssetDTO>> GetAssetTickets(int assetId)
+    [HttpGet("{assetTag}/tickets")]
+    public async Task<ActionResult<IEnumerable<TicketDTO>>> GetAssetTickets(string assetTag)
     {
-        var asset = await _context.Assets.FirstOrDefaultAsync(a => a.assetId == assetId);
+        var asset = await _context.Assets.FirstOrDefaultAsync(a => a.assetTag == assetTag);
 
-        if (asset == null)
+       
+        if (asset== null)
         {
             return NotFound();
         }
-
-        var linkedTickets = await _context.Tickets.Where<Ticket>(t => t.linkedAsset.assetId == assetId).ToListAsync();
-        return Ok(linkedTickets);
+        IQueryable<Ticket> ticketQuery = _context.Tickets.Include(t => t.linkedAsset).Include(t => t.submittedBy).Include(t => t.assignedTo).Where(t => t.linkedAsset == asset);
+        if (ticketQuery == null)
+        {
+            return NotFound();
+        }
+        return await ticketQuery.Select(ticket => TicketsController.TicketToDTO(ticket)).ToListAsync();
     }
 
     // PUT: api/Asset/5

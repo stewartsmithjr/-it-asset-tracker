@@ -22,7 +22,7 @@
   @if(ticket.assignedToTechName === null){
   <tr>
     <td><a [routerLink]="['tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
-    <td>{{ticket.linkedAssetTag}}</td>
+    <td><a [routerLink]="['/assets',ticket.linkedAssetTag]">{{ticket.linkedAssetTag}}</a></td>
     <td>{{ticket.ticketTitle}}</td>
     <td>
       <span class="badge" [class]="'status-'+ticket.ticketStatus">
@@ -38,7 +38,7 @@
 
   <tr>
     <td><a [routerLink]="['tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
-    <td>{{ticket.linkedAssetTag}}</td>
+    <td><a [routerLink]="['/assets',ticket.linkedAssetTag]">{{ticket.linkedAssetTag}}</a></td>
     <td>{{ticket.ticketTitle}}</td>
     <td>
       <span class="badge" [class]="'status-'+ticket.ticketStatus">

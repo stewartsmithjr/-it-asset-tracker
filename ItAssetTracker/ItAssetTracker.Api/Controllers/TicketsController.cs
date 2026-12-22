@@ -238,7 +238,7 @@ public class TicketsController : ControllerBase
         return _context.Tickets.Any(e => e.ticketId == ticketid);
     }
 
-    private static TicketDTO TicketToDTO(Ticket ticket) =>
+    public static TicketDTO TicketToDTO(Ticket ticket) =>
         new TicketDTO
         {
             ticketId = ticket.ticketId,
