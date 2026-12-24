@@ -1,6 +1,8 @@
 using ItAssetTracker.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net.Sockets;
+using System.Reflection.Metadata.Ecma335;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 [Route("api/[controller]")]
@@ -51,36 +53,7 @@ public class TicketsController : ControllerBase
         return TicketToDTO(ticket);
     }
 
-    // PUT: api/Ticket/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-    [HttpPut("{ticketid}")]
-    public async Task<IActionResult> PutTicket(int? ticketid, TicketDTO ticket)
-    {
-        if (ticketid != ticket.ticketId)
-        {
-            return BadRequest();
-        }
-
-        _context.Entry(ticket).State = EntityState.Modified;
-
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!TicketExists(ticketid))
-            {
-                return NotFound();
-            }
-            else
-            {
-                throw;
-            }
-        }
-
-        return NoContent();
-    }
+ 
 
     [HttpPatch("{ticketId}/status")]
     public async Task<ActionResult<TicketDTO>> ChangeTicketStatus(int ticketId, UpdateTicketStatusDTO ticketStatus)
@@ -98,35 +71,50 @@ public class TicketsController : ControllerBase
     [HttpPatch("{ticketId}")]
     public async Task<ActionResult<TicketDTO>> UpdateTicket(int ticketId, PatchTicketDTO ticketDTO)
     {
-        var ticket = await _context.Tickets.FindAsync(ticketId);
-        
-        if(ticket == null)
+
+        var existingTicket = await _context.Tickets.Include(t => t.linkedAsset).Include(t => t.submittedBy).Include(t => t.assignedTo).FirstOrDefaultAsync(t => t.ticketId == ticketId);
+
+        if (existingTicket == null)
         {
             return NotFound();
         }
-
-
-        var linkedAsset = await _context.Assets.FindAsync(ticketDTO.linkedAssetId);
-
-        var submittedBy = await _context.Employees.FindAsync(ticketDTO.submittedById);
-
-        if(linkedAsset == null || submittedBy == null)
+        if (ticketDTO.submittedById.HasValue)
         {
-            return BadRequest("Invalid linked asset or employee IDs.");
+            var submittedBy = await _context.Employees.FindAsync(ticketDTO.submittedById);
+
+            if(submittedBy == null)
+            {
+                return BadRequest();
+            }
+            existingTicket.submittedBy = submittedBy;
         }
-        new Ticket
+        if (ticketDTO.linkedAssetId.HasValue)
         {
-            ticketNumber = ticketDTO.ticketNumber ?? ticket.ticketNumber,
-            ticketTitle = ticketDTO.ticketTitle ?? ticket.ticketTitle,
-            ticketDescription = ticketDTO.ticketDescription ?? ticket.ticketDescription,
-            ticketStatus = ticketDTO.ticketStatus ?? ticket.ticketStatus,
-            linkedAsset = linkedAsset ?? ticket.linkedAsset,
-            submittedBy = submittedBy?? ticket.submittedBy,
-            assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : ticket.assignedTo
-        };
+            var linkedTo = await _context.Assets.FindAsync(ticketDTO.linkedAssetId) ;
+            if(linkedTo == null)
+            {
+                return BadRequest();
+            }
+            existingTicket.linkedAsset = linkedTo;
+        }
+
+       
+        if (ticketDTO.assignedToTechId.HasValue)
+        {
+            var assignedTO = await _context.Employees.FindAsync(ticketDTO.assignedToTechId);
+            if(assignedTO == null)
+            {
+                return BadRequest();
+            }
+            existingTicket.assignedTo = assignedTO;
+        }
+       
+        existingTicket.ticketTitle = ticketDTO.ticketTitle ?? existingTicket.ticketTitle;
+        existingTicket.ticketDescription = ticketDTO.ticketDescription ?? existingTicket.ticketDescription;
+        existingTicket.ticketStatus = ticketDTO.ticketStatus ?? existingTicket.ticketStatus;
 
         await _context.SaveChangesAsync();
-        return Ok(TicketToDTO(ticket));
+        return NoContent();
 
 
     }
@@ -146,8 +134,13 @@ public class TicketsController : ControllerBase
         }
         else
         {
-        
-            ticket.assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : ticket.assignedTo;
+
+            var assignedTO = await _context.Employees.FindAsync(ticketDTO.assignedToTechId);
+            if (assignedTO == null)
+            {
+                return BadRequest();
+            }
+            ticket.assignedTo = assignedTO;
         }
        
         await _context.SaveChangesAsync();
@@ -185,38 +178,7 @@ public class TicketsController : ControllerBase
         return CreatedAtAction("GetTicket", new { ticketid = ticketItem.ticketId }, TicketToDTO(ticketItem));
     }
 
-    [HttpPost("{ticketId}/create")]
-    public async Task<ActionResult<TicketDTO>> CreateTicket(int ticketId, TicketDTO ticketDTO)
-    {
-        var linkedAsset = await _context.Assets.FindAsync(ticketDTO.linkedAssetId);
-        var submittedBy = await _context.Employees.FindAsync(ticketDTO.submittedById);
-        var assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : null;
-
-        if (linkedAsset == null || submittedBy == null || (ticketDTO.assignedToTechId.HasValue && assignedTo == null))
-        {
-            return BadRequest("Invalid linked asset or employee IDs.");
-        }
-
-        string ticketNumber = $"T-{ticketId:D3}"; // Generate ticket number based on ticketId
-
-        var ticketItem = new Ticket
-        {
-            ticketNumber = ticketNumber,
-            ticketTitle = ticketDTO.ticketTitle,
-            ticketDescription = ticketDTO.ticketDescription,
-            ticketStatus =  TicketStatus.open,
-            createdDate = DateTime.UtcNow,
-            linkedAsset = linkedAsset,
-            submittedBy = submittedBy,
-            assignedTo = assignedTo
-        };
-
-        await _context.Tickets.AddAsync(ticketItem);
-        await _context.SaveChangesAsync();
-
-        return CreatedAtAction("GetTicket", new { ticketid = ticketItem.ticketId }, TicketToDTO(ticketItem));
-    }
-
+  
     // DELETE: api/Ticket/5
     [HttpDelete("{ticketid}")]
     public async Task<IActionResult> DeleteTicket(int? ticketid)
