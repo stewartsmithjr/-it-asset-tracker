@@ -1,94 +1,94 @@
-<a routerLink="/">←</a>
+<a routerLink="/">← Back to Queue</a>
 
 <h2>Asset Details</h2>
 
 @if(assetDetail.hasValue()){
 
-<table>
+  <table>
 
-  <tr>
-    <th> Asset Id</th>
-    <th> Asset Tag</th>
-    <th> Asset Type</th>
-    <th> Make</th>
-    <th> Model</th>
-    <th> Purchase Date</th>
-    <th> Condition</th>
-    <th> Assigned To Employee</th>
-  </tr>
+    <tr>
+     
+      <th> Asset Tag</th>
+      <th> Asset Type</th>
+      <th> Make</th>
+      <th> Model</th>
+      <th> Purchase Date</th>
+      <th> Condition</th>
+      <th> Assigned To Employee</th>
+    </tr>
 
-  <tr>
-    <td>{{assetDetail.value().assetId}}</td>
-    <td>{{assetDetail.value().assetTag}}</td>
-    <td>{{assetDetail.value().assetType}}</td>
-    <td>{{assetDetail.value().make}}</td>
-    <td>{{assetDetail.value().model}}</td>
-    <td>{{assetDetail.value().purchaseDate | date: 'mediumDate'}}</td>
-    <td>{{conditionLookup[assetDetail.value().condition]}}</td>
-    <td>{{assetDetail.value().assignedToEmployeeName}}</td>
+    <tr>
+      
+      <td>{{assetDetail.value().assetTag}}</td>
+      <td>{{assetDetail.value().assetType}}</td>
+      <td>{{assetDetail.value().make}}</td>
+      <td>{{assetDetail.value().model}}</td>
+      <td>{{assetDetail.value().purchaseDate | date: 'mediumDate'}}</td>
+      <td>{{conditionLookup[assetDetail.value().condition]}}</td>
+      <td>{{assetDetail.value().assignedToEmployeeName}}</td>
 
-  </tr>
+    </tr>
 
-</table>
+  </table>
 
-<h2>Asset Ticket History</h2>
-
-
-<table>
+  <h2>Asset Ticket History</h2>
 
 
-  <tr>
-    <th>Ticket Number</th>
-    <th>Asset Tag</th>
-    <th>Title</th>
-    <th>Ticket Status </th>
-    <th>Submitted By</th>
-    <th>Assigned Tech</th>
-    <th>Created Date</th>
-  </tr>
-  @if(assetTickets.hasValue()){
+  <table>
 
-  @for (ticket of assetTickets.value(); track ticket.ticketId) {
-  @if(ticket.assignedToTechName === null){
-  <tr>
-    <td><a [routerLink]="['/tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
-    <td>{{ticket.linkedAssetTag}}</td>
-    <td>{{ticket.ticketTitle}}</td>
 
-    <td>
-      <span class="badge" [class]="'status-'+ticket.ticketStatus">
-        {{ticketStatusLookup[ticket.ticketStatus]}}
-      </span>
-    </td>
-    <td>{{ticket.submittedByName}}</td>
-    <td>Unassigned</td>
-    <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
-  </tr>
+    <tr>
+      <th>Ticket Number</th>
+      <th>Asset Tag</th>
+      <th>Title</th>
+      <th>Ticket Status </th>
+      <th>Submitted By</th>
+      <th>Assigned Tech</th>
+      <th>Created Date</th>
+    </tr>
+    @if(assetTickets.hasValue()){
+
+    @for (ticket of assetTickets.value(); track ticket.ticketId) {
+    @if(ticket.assignedToTechName === null){
+    <tr>
+      <td><a [routerLink]="['/tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
+      <td>{{ticket.linkedAssetTag}}</td>
+      <td>{{ticket.ticketTitle}}</td>
+
+      <td>
+        <span class="badge" [class]="'status-'+ticket.ticketStatus">
+          {{ticketStatusLookup[ticket.ticketStatus]}}
+        </span>
+      </td>
+      <td>{{ticket.submittedByName}}</td>
+      <td>Unassigned</td>
+      <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
+    </tr>
+
+    }
+    @else{
+
+    <tr>
+      <td><a [routerLink]="['/tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
+      <td>{{ticket.linkedAssetTag}}</td>
+      <td>{{ticket.ticketTitle}}</td>
+      <td>
+        <span class="badge" [class]="'status-'+ticket.ticketStatus">
+          {{ticketStatusLookup[ticket.ticketStatus]}}
+        </span>
+      </td>
+      <td>{{ticket.submittedByName}}</td>
+      <td>{{ticket.assignedToTechName}}</td>
+      <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
+    </tr>
+    }
+
+    }
+
+    }
+  </table>
 
   }
-  @else{
-
-  <tr>
-    <td><a [routerLink]="['/tickets',ticket.ticketId]">{{ticket.ticketNumber}}</a></td>
-    <td>{{ticket.linkedAssetTag}}</td>
-    <td>{{ticket.ticketTitle}}</td>
-    <td>
-      <span class="badge" [class]="'status-'+ticket.ticketStatus">
-        {{ticketStatusLookup[ticket.ticketStatus]}}
-      </span>
-    </td>
-    <td>{{ticket.submittedByName}}</td>
-    <td>{{ticket.assignedToTechName}}</td>
-    <td>{{ticket.createdDate | date: 'mediumDate'}}</td>
-  </tr>
-  }
-
-  }
-
-  }
-</table>
-
-}
 
 
 

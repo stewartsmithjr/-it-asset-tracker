@@ -1,23 +1,24 @@
-<h1>IT Ticket Tracker</h1>
+<header class="top-bar">
+  <h1>IT Ticket Tracker</h1>
 
 
-<select (change)="updateRoleSignal($event)">
-  @for(role of roles; track role){
+  <select (change)="updateRoleSignal($event)">
+    @for(role of roles; track role){
 
-  <option [value]="role" [selected]="role===roleService.roleSignal()">{{role}} </option>
+    <option [value]="role" [selected]="role===roleService.roleSignal()">{{role}} </option>
+    }
+  </select>
+
+  @if(roleService.roleSignal() == 'employee'){
+
+  <p>Ticket Submission Coming soon</p>
   }
-</select>
 
-@if(roleService.roleSignal() == 'employee'){
+  @else{
+  <p><a routerLink="/">Ticket Queue</a></p>
 
-<p>Ticket Submission Coming soon</p>
-}
-
-@else{
-<p><a routerLink="/">Ticket Queue</a></p>
-
-}
-
-<router-outlet> </router-outlet>
+  }
+  </header>
+  <router-outlet> </router-outlet>
 
 
