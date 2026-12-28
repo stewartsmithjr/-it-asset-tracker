@@ -102,7 +102,7 @@ public class TicketsController : ControllerBase
         if (ticketDTO.assignedToTechId.HasValue)
         {
             var assignedTO = await _context.Employees.FindAsync(ticketDTO.assignedToTechId);
-            if(assignedTO == null)
+            if(assignedTO == null || assignedTO.role != Role.technician)
             {
                 return BadRequest();
             }
@@ -136,7 +136,7 @@ public class TicketsController : ControllerBase
         {
 
             var assignedTO = await _context.Employees.FindAsync(ticketDTO.assignedToTechId);
-            if (assignedTO == null)
+            if (assignedTO == null || assignedTO.role != Role.technician)
             {
                 return BadRequest();
             }
@@ -156,11 +156,17 @@ public class TicketsController : ControllerBase
         var linkedAsset = await _context.Assets.FindAsync(ticketDTO.linkedAssetId);
         var submitteBy = await _context.Employees.FindAsync(ticketDTO.submittedById);
         var assignedTo = ticketDTO.assignedToTechId.HasValue ? await _context.Employees.FindAsync(ticketDTO.assignedToTechId.Value) : null;
-
-        if(linkedAsset == null || submitteBy == null || (ticketDTO.assignedToTechId.HasValue && assignedTo == null))
-        {
-            return BadRequest("Invalid linked asset or employee IDs.");
+        if (linkedAsset == null || submitteBy == null ){
+            return BadRequest();
         }
+
+        if(ticketDTO.assignedToTechId.HasValue && (assignedTo == null || assignedTo.role != Role.technician))
+        {
+            return BadRequest("Assigned employee must be a technician.");
+        }
+      
+
+       
         var ticketItem = new Ticket
         {
             ticketNumber = ticketDTO.ticketNumber,

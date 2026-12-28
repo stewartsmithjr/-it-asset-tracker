@@ -138,3 +138,65 @@ Content-Type: application/json
 GET {{ItAssetTracker.Api_HostAddress}}/api/assets/{{assetTag}}/tickets
 
 ###
+
+POST {{ItAssetTracker.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  
+}
+
+###
+### Check the IDs first
+GET {{ItAssetTracker.Api_HostAddress}}/api/employees
+
+### 1. No technician: should be 201
+POST {{ItAssetTracker.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "ticketNumber": "T-9001",
+  "ticketTitle": "Test with no technician",
+  "ticketDescription": "Should be created.",
+  "ticketStatus": "open",
+  "createdDate": "2026-12-27T00:00:00",
+  "linkedAssetId": 2,
+  "linkedAssetTag": "LT-0155",
+  "submittedById": 2,
+  "submittedByName": "Daniel Kim",
+  "assignedToTechId": null
+}
+
+### 2. Jordan, a technician: should be 201
+POST {{ItAssetTracker.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "ticketNumber": "T-9002",
+  "ticketTitle": "Test with a technician",
+  "ticketDescription": "Should be created.",
+  "ticketStatus": "open",
+  "createdDate": "2026-12-27T00:00:00",
+  "linkedAssetId": 2,
+  "linkedAssetTag": "LT-0155",
+  "submittedById": 2,
+  "submittedByName": "Daniel Kim",
+  "assignedToTechId": 6
+}
+
+### 3. Maria, not a technician: should be 400
+POST {{ItAssetTracker.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "ticketNumber": "T-9003",
+  "ticketTitle": "Test with a non-technician",
+  "ticketDescription": "Should be rejected.",
+  "ticketStatus": "open",
+  "createdDate": "2026-12-27T00:00:00",
+  "linkedAssetId": 2,
+  "linkedAssetTag": "LT-0155",
+  "submittedById": 2,
+  "submittedByName": "Daniel Kim",
+  "assignedToTechId": 1
+}
