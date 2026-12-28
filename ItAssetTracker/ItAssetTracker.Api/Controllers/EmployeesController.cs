@@ -114,23 +114,20 @@ public class EmployeesController : ControllerBase
     [HttpPatch("{employeeid}")]
     public async Task<ActionResult<EmployeeDTO>> UpdateEmployee(int employeeId, PatchEmployeeDTO patchEmployeeDTO)
     {
-        var employee = _context.Employees.Find(employeeId);
+        var employee = await _context.Employees.FindAsync(employeeId);
 
         if (employee == null)
         {
-            return BadRequest();
+            return NotFound();
         }
-        var updatedEmployee = new Employee
-        {
-            employeeId = employee.employeeId,
-            name = patchEmployeeDTO.name ?? employee.name,
-            email = patchEmployeeDTO.email ?? employee.email,
-            department = patchEmployeeDTO.department ?? employee.department,
-            role = patchEmployeeDTO.role ?? employee.role
-        };
+
+        employee.name = patchEmployeeDTO.name ?? employee.name;
+        employee.email = patchEmployeeDTO.email?? employee.email;
+        employee.department = patchEmployeeDTO.department??employee.department;
+        employee.role = patchEmployeeDTO.role ?? employee.role;
 
         await _context.SaveChangesAsync();
-        return Ok(EmployeeToDTO(updatedEmployee));
+        return Ok(EmployeeToDTO(employee));
     }
 
     // DELETE: api/Employee/5

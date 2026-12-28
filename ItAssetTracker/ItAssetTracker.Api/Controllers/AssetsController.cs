@@ -121,11 +121,17 @@ public class AssetsController : ControllerBase
     [HttpPatch("{assetId}")]
     public async Task<ActionResult<AssetDTO>> UpdateAsset(int assetId,PatchAssetDTO assetDTO)
     {
-        var asset = await _context.Assets.FindAsync(assetId);
+        var asset = await _context.Assets.Include(e => e.assignedTo).FirstOrDefaultAsync(a=> a.assetId== assetId);
 
         if(asset == null)
         {
-            return BadRequest();
+            return NotFound();
+        }
+
+        var employee = await _context.Employees.FindAsync(assetDTO.assignedToEmployeeId);
+        if (assetDTO.assignedToEmployeeId.HasValue && employee == null)
+        {
+            return BadRequest("Invalid employee");
         }
 
         asset.assetTag = assetDTO.assetTag??asset.assetTag;
@@ -133,9 +139,10 @@ public class AssetsController : ControllerBase
         asset.make = assetDTO.make??asset.make;
         asset.model = assetDTO.model??asset.model;
         asset.purchaseDate = assetDTO.purchaseDate ?? asset.purchaseDate;
-        asset.condition = assetDTO.condition ?? AssetCondition.noIssue;
+        asset.condition = assetDTO.condition ?? asset.condition;
         asset.assignedTo = assetDTO.assignedToEmployeeId.HasValue ? await _context.Employees.FindAsync(assetDTO.assignedToEmployeeId.Value) : asset.assignedTo;
 
+        await _context.SaveChangesAsync();
         return Ok(AssetToDTO(asset));
 
 
