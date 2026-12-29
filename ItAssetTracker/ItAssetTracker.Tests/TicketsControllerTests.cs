@@ -11,6 +11,11 @@ namespace ItAssetTracker.Tests
 {
     public class TicketsControllerTests
     {
+        public TicketsControllerTests() {
+        
+        
+        
+        }
         ItAssetTrackerContext context;
 
 
@@ -104,45 +109,45 @@ namespace ItAssetTracker.Tests
             context.Tickets.Add(assignedTicket);
             await context.SaveChangesAsync();
 
-
             switch (testInt)
             {
                 case 0:
                     {
-                        TicketToDTO_NoTechnician_TechNameIsNull(openTicket, maria);
+                        await TicketToDTO_NoTechnician_TechNameIsNull(openTicket, maria);
                         break;
                     }
                 case 1:
                     {
-                        AssignTechAndSave(openTicket, jordan);
+                        await AssignTechAndSave(openTicket, jordan);
                         break;
                     }
                 case 2:
                     {
-                        InvalidTicketID(99, jordan); break;
+                        await InvalidTicketID(99, jordan); break;
                     }
 
-                    case 3:
+                case 3:
                     {
-                        UnassignTechOnNull(openTicket,99); break;
+                        await UnassignTechOnNull(openTicket, 99); break;
                     }
 
-                    case 4:
+                case 4:
                     {
-                        UpdateTicketTitleOnly(openTicket); break;
+                        await UpdateTicketTitleOnly(openTicket); break;
                     }
-                    case 5:
+                case 5:
                     {
-                        BadAssetId(assignedTicket,98); break;
+                        await BadAssetId(assignedTicket, 98); break;
                     }
                 default:
                     break;
             }
-            
+
+
         }
 
        
-        async void TicketToDTO_NoTechnician_TechNameIsNull(Ticket openTicket,  Employee employee)
+        async Task TicketToDTO_NoTechnician_TechNameIsNull(Ticket openTicket,  Employee employee)
         {
 
             TicketsController ticketsController = new TicketsController(context);
@@ -156,7 +161,7 @@ namespace ItAssetTracker.Tests
             Assert.IsType<BadRequestResult>(result.Result);
         }
 
-        async void AssignTechAndSave(Ticket ticket, Employee employee) { 
+        async Task AssignTechAndSave(Ticket ticket, Employee employee) { 
 
            
 
@@ -171,7 +176,7 @@ namespace ItAssetTracker.Tests
             Assert.IsType<NoContentResult>(result.Result);
         }
 
-        async void InvalidTicketID(int tid, Employee employee) {
+        async Task InvalidTicketID(int tid, Employee employee) {
 
             TicketsController ticketsController = new TicketsController(context);
             var techDto = new UpdateTicketTechDTO
@@ -184,7 +189,7 @@ namespace ItAssetTracker.Tests
             Assert.IsType<NotFoundResult>(result.Result);
         }
 
-        async void UnassignTechOnNull(Ticket ticket, int tid) {
+        async Task UnassignTechOnNull(Ticket ticket, int tid) {
 
             TicketsController ticketsController = new TicketsController(context);
             var techDto = new UpdateTicketTechDTO
@@ -202,7 +207,7 @@ namespace ItAssetTracker.Tests
             Assert.Null(assignedTech);
         }
 
-        async void UpdateTicketTitleOnly(Ticket ticket) {
+        async Task UpdateTicketTitleOnly(Ticket ticket) {
 
 
             var ticketDTO = new PatchTicketDTO
@@ -223,7 +228,7 @@ namespace ItAssetTracker.Tests
 
         }
 
-        async void BadAssetId(Ticket ticket,int assetId) {
+        async Task BadAssetId(Ticket ticket,int assetId) {
 
             var ticketDTO = new PatchTicketDTO
             {
@@ -234,7 +239,7 @@ namespace ItAssetTracker.Tests
 
            var result =  await ticketsController.UpdateTicket(ticket.ticketId, ticketDTO);
 
-            Assert.IsType<BadRequestResult>(result);
+            Assert.IsType<BadRequestResult>(result.Result);
 
         }
 
