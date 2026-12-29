@@ -197,7 +197,7 @@ namespace ItAssetTracker.Tests
                 assignedToTechId = tid,
             };
 
-            await ticketsController.UpdateTicketTech(tid, techDto);
+            await ticketsController.UpdateTicketTech(ticket.ticketId, techDto);
 
 
             var updatedTicket = await context.Tickets.Include(t => t.assignedTo).FirstOrDefaultAsync(t => t.ticketId == ticket.ticketId);
