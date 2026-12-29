@@ -128,7 +128,7 @@ namespace ItAssetTracker.Tests
 
                 case 3:
                     {
-                        await UnassignTechOnNull(openTicket, 99); break;
+                        await UnassignTechOnNull(assignedTicket, null); break;
                     }
 
                 case 4:
@@ -189,7 +189,7 @@ namespace ItAssetTracker.Tests
             Assert.IsType<NotFoundResult>(result.Result);
         }
 
-        async Task UnassignTechOnNull(Ticket ticket, int tid) {
+        async Task UnassignTechOnNull(Ticket ticket, int? tid) {
 
             TicketsController ticketsController = new TicketsController(context);
             var techDto = new UpdateTicketTechDTO
