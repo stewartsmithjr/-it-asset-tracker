@@ -15,7 +15,7 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<ItAssetTrackerContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ItAssetTrackerConnectionString")).UseSeeding((context, _) =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ItAssetTrackerConnectionString"), sqlOptions => sqlOptions.EnableRetryOnFailure() ).UseSeeding((context, _) =>
     {
         var testEmployee = context.Set<Employee>().Any();
        
@@ -141,6 +141,8 @@ builder.Services.AddDbContext<ItAssetTrackerContext>(options =>
         context.Set<Ticket>().Add(new Ticket { ticketNumber = "T-0815", ticketTitle = "Won't connect to Wi-Fi", ticketDescription = "Can't see the office network after an update.", ticketStatus = TicketStatus.resolved, createdDate = new DateTime(2026, 3, 4), linkedAsset = lt0142, submittedBy = maria, assignedTo = priya });
 
         await context.SaveChangesAsync(cancelationToken);
+
+
     }
     ))
     ;
@@ -154,6 +156,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.MapStaticAssets();
+app.MapFallbackToFile("index.html");
 app.UseAuthorization();
 
 app.MapControllers();

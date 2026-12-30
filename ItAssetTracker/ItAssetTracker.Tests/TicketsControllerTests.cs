@@ -113,7 +113,7 @@ namespace ItAssetTracker.Tests
             {
                 case 0:
                     {
-                        await TicketToDTO_NoTechnician_TechNameIsNull(openTicket, maria);
+                        await TicketToDTO_NoTechnician(openTicket, maria);
                         break;
                     }
                 case 1:
@@ -147,7 +147,7 @@ namespace ItAssetTracker.Tests
         }
 
        
-        async Task TicketToDTO_NoTechnician_TechNameIsNull(Ticket openTicket,  Employee employee)
+        async Task TicketToDTO_NoTechnician(Ticket openTicket,  Employee employee)
         {
 
             TicketsController ticketsController = new TicketsController(context);
